@@ -1,3 +1,3 @@
 taskkill /F /IM "Sledding Game.exe"
-dotnet build -c Debug
+dotnet build
 start steam://rungameid/3438850

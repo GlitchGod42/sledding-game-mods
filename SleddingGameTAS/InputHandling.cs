@@ -26,11 +26,11 @@ namespace QOLMod
 
         public static string curcontent = "";
         // same thing
-        public static List<TASInstruction> currentReplay = new List<TASInstruction>();
-        public static Dictionary<KeyCode, bool> virtualInputs = new Dictionary<KeyCode, bool>();
+        public static List<TASInstruction> currentReplay = new();
+        public static Dictionary<KeyCode, bool> virtualInputs = new();
         private static int replayIndex = 0;
 
-        public static System.Diagnostics.Stopwatch racetimer = new System.Diagnostics.Stopwatch();
+        public static System.Diagnostics.Stopwatch racetimer = new();
         public static void SaveTestFile()
             {
             string testpath = Path.Combine(Application.persistentDataPath, "Replays/testsave.sgt");

@@ -144,14 +144,14 @@ namespace QOLMod
         }
 
 
-        private void NotWorking()
+        private static void NotWorking()
         {
             MelonLogger.Warning("ts aint workin homie just dont use ts");
         }
 
-        public static string textFieldString = "";
+        private static string textFieldString = "";
 
-        public static string currentreplay = "";
+        private static string currentreplay = "";
         public override void OnSceneWasLoaded(int buildIndex, string sceneName)
         {
             if (sceneName == "Main Mountain Scene")
@@ -195,14 +195,14 @@ namespace QOLMod
             if (GUI.Button(new Rect(120, 190, 210, 40), showSettingsMenu ? "Close Settings Menu" : "Open Settings Menu"))
             {
                 showSettingsMenu = !showSettingsMenu;
-                NotWorking();
+                    NotWorking();
                 
             }
 
             if (GUI.Button(new Rect(120, 240, 210, 40), showReplayMenu ? "Close Replay Menu" : "Open Replay Menu"))
             {
                 showReplayMenu = !showReplayMenu;
-                NotWorking();
+                    NotWorking();
                 MelonLogger.Msg("PS: i only made the menu");
             }
 
@@ -280,19 +280,19 @@ namespace QOLMod
 
                 if (GUI.Button(new Rect(420, 290, 210, 40), "Load"))
                 {
-                    NotWorking();
+                        NotWorking();
                 }
 
                 if (GUI.Button(new Rect(420, 340, 210, 40), "Delete"))
                 {
-                    NotWorking();
+                        NotWorking();
                 }
 
                 if (GUI.Button(new Rect(420, 390, 210, 40), "Open Replay Folder"))
                 {
-                    // doesnt work for shit...
-                    string folderpath = Path.Combine(Application.persistentDataPath, "Replays/");
-                }
+                        // doesnt work for shit...
+                        _ = Path.Combine(Application.persistentDataPath, "Replays/");
+                    }
             }
 
             if (showNewReplayMenu)
