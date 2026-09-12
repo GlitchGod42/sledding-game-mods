@@ -5,7 +5,7 @@ using UnityEngine;
 using CustomKeybindApi;
 using Il2Cpp_Scripts.Managers;
 
-namespace QOLMod
+namespace SleddingGameTAS
 {
 
     public class Main : MelonMod
@@ -38,7 +38,7 @@ namespace QOLMod
         public override void OnInitializeMelon()
         {
             HelloWorld();
-            string docpath = System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments);
+            string docpath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             string folderpath = Path.Combine(docpath, "SleddingGameTAS", "Replays");
             MelonLogger.Msg(folderpath);
             if (!Directory.Exists(folderpath))
@@ -48,7 +48,7 @@ namespace QOLMod
             }
 
             if (KeybindHandler.GetKeybind("SleddingGameTAS", "MenuKey") == "") // this is useless but im futureproofing alr
-            {
+            {                                                                  // future proofing is a strong word
                 KeybindHandler.SaveKeybind("SleddingGameTAS", "FreezeKey", KeyCode.RightAlt);
                 KeybindHandler.SaveKeybind("SleddingGameTAS", "MenuKey", KeyCode.RightShift);
                 freezeKey = (KeyCode)int.Parse(KeybindHandler.GetKeybind("SleddingGameTAS", "FreezeKey"));
@@ -67,6 +67,9 @@ namespace QOLMod
         public static void HelloWorld()
         {
             MelonLogger.Msg("herro from SleddingGameTAS, right shift to open menu");
+            #if DEBUG
+                MelonLogger.Msg("RUNNING IN DEBUG!!!");
+            #endif
         }
         
         public override void OnUpdate()
@@ -157,11 +160,15 @@ namespace QOLMod
             if (sceneName == "Main Mountain Scene")
             {
                 MelonLogger.Msg(sceneName, "Has Loaded");
+            
+                #if DEBUG // added this just so that when i compile its not gonna do it
 
-                GameObject.Find("(Canvas) Pre-Game/UI_MainMenu/Panel/Layout Group/space").active = false;
-                GameObject.Find("(Canvas) Pre-Game/UI_MainMenu/Panel/Layout Group/horizontal layout/(Button) Join").active = false;
-                GameObject.Find("(Canvas) Pre-Game/UI_MainMenu/Panel/Layout Group/horizontal layout/(Button) Join - text chat only").active = false;
-          }
+                #else
+                    GameObject.Find("(Canvas) Pre-Game/UI_MainMenu/Panel/Layout Group/space").active = false;
+                    GameObject.Find("(Canvas) Pre-Game/UI_MainMenu/Panel/Layout Group/horizontal layout/(Button) Join").active = false;
+                    GameObject.Find("(Canvas) Pre-Game/UI_MainMenu/Panel/Layout Group/horizontal layout/(Button) Join - text chat only").active = false;
+                #endif
+            }
         }
 
         //       public Rect tasWindowRect = new Rect(400, 100, 200, 150);
@@ -195,19 +202,18 @@ namespace QOLMod
             if (GUI.Button(new Rect(120, 190, 210, 40), showSettingsMenu ? "Close Settings Menu" : "Open Settings Menu"))
             {
                 showSettingsMenu = !showSettingsMenu;
-                    NotWorking();
-                
+                NotWorking();
             }
 
             if (GUI.Button(new Rect(120, 240, 210, 40), showReplayMenu ? "Close Replay Menu" : "Open Replay Menu"))
             {
                 showReplayMenu = !showReplayMenu;
-                    NotWorking();
+                NotWorking();
                 MelonLogger.Msg("PS: i only made the menu");
             }
 
             if (showTASMenu) // i moved this if statement and removed the ! and it works (how)
-            {
+            {                // because you are fucking stupid past glitchgod
                 // 1. Draw the Box first
                 // Rect(x, y, width, height)
                 GUI.Box(new Rect(100, 500, 250, 250), "TAS Menu");

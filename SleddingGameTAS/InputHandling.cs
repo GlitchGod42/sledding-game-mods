@@ -11,7 +11,7 @@ using System.Collections.Generic;
 using System.IO;
 
 
-namespace QOLMod
+namespace SleddingGameTAS
 {
         public class InputHandling
         {
@@ -30,7 +30,7 @@ namespace QOLMod
         public static Dictionary<KeyCode, bool> virtualInputs = new();
         private static int replayIndex = 0;
 
-        public static System.Diagnostics.Stopwatch racetimer = new();
+        public static Stopwatch racetimer = new();
         public static void SaveTestFile()
             {
             string testpath = Path.Combine(Application.persistentDataPath, "Replays/testsave.sgt");
