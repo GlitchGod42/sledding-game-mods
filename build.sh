@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 pkill "Sledding Game"
 if [ "$1" != "debug" ]; then
     dotnet build
